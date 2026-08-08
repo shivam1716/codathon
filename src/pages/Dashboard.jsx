@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaFire, FaBolt, FaRankingStar } from "react-icons/fa6";
 import { FaGithub, FaLinkedin, FaArrowRight, FaCheck } from "react-icons/fa";
-
+import Navbar from "../components/Navbar";
 import useStudent from "../hooks/useStudent";
 import "./Dashboard.css";
 

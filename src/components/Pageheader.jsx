@@ -1,15 +1,40 @@
-import React from "react";
+import { Bell } from "lucide-react";
 
-const PageHeader = ({ title, subtitle }) => {
+const PageHeader = ({
+  title,
+  subtitle,
+}) => {
   return (
-    <div className="px-5 pt-8 pb-4">
-      <h1 className="text-2xl font-bold">{title}</h1>
+    <div className="mb-8 flex items-center justify-between">
 
-      {subtitle && (
-        <p className="mt-1 text-sm text-gray-500">
+      <div>
+        <p className="text-sm text-gray-500">
           {subtitle}
         </p>
-      )}
+
+        <h1 className="mt-1 text-3xl font-bold text-slate-900">
+          {title}
+        </h1>
+      </div>
+
+      <button
+        className="
+          flex
+          h-12
+          w-12
+          items-center
+          justify-center
+          rounded-2xl
+          bg-white/70
+          shadow-premium
+          backdrop-blur-xl
+          transition
+          hover:scale-105
+        "
+      >
+        <Bell size={22} />
+      </button>
+
     </div>
   );
 };

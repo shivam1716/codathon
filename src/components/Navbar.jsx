@@ -1,94 +1,103 @@
-import { useState } from "react";
-import { FaBell } from "react-icons/fa6";
-import { motion, AnimatePresence } from "framer-motion";
+import { Bell, Flame } from "lucide-react";
+import { motion } from "framer-motion";
+import useStudent from "../hooks/useStudent";
 
-import ThemeToggle from "./ThemeToggle";
-import ProfileMenu from "./ProfileMenu";
-import NotificationPanel from "./NotificationPanel";
+const Navbar = () => {
+  const { student } = useStudent();
 
-const Navbar = ({ title, avatar }) => {
-  const [showProfile, setShowProfile] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
+  const hour = new Date().getHours();
+
+  let greeting = "Hello";
+
+  if (hour < 12) greeting = "Good Morning";
+  else if (hour < 17) greeting = "Good Afternoon";
+  else greeting = "Good Evening";
+
+  const initials = student?.name
+    ? student.name
+        .split(" ")
+        .map((word) => word[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase()
+    : "ST";
 
   return (
-    <motion.nav
-      initial={{ y: -60 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur-md dark:bg-slate-900/90 dark:border-slate-700"
+    <motion.header
+      initial={{
+        opacity: 0,
+        y: -20,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: 0.5,
+      }}
+      className="mb-8 flex items-center justify-between"
     >
-      <div className="flex items-center justify-between px-5 py-4">
+      {/* Left */}
+
+      <div className="flex items-center gap-4">
+
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-lg font-bold text-white shadow-lg">
+          {initials}
+        </div>
+
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
-            {title}
-          </h1>
 
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            Keep Building 🚀
+          <p className="text-sm text-gray-500">
+            {greeting}
           </p>
+
+          <h2 className="text-xl font-bold text-slate-900">
+            {student?.name || "Student"}
+          </h2>
+
         </div>
 
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-
-          {/* Notification Bell */}
-          <div className="relative">
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => {
-                setShowProfile(false);
-                setShowNotifications(!showNotifications);
-              }}
-              className="relative"
-            >
-              <FaBell
-                size={20}
-                className="text-slate-700 dark:text-white"
-              />
-
-              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500"></span>
-            </motion.button>
-
-            <AnimatePresence>
-              {showNotifications && (
-                <NotificationPanel
-                  onClose={() => setShowNotifications(false)}
-                />
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Profile Avatar */}
-          <div className="relative">
-            <motion.img
-              whileHover={{
-                rotate: 360,
-                scale: 1.05,
-              }}
-              transition={{
-                duration: 0.8,
-              }}
-              src={avatar}
-              alt="Avatar"
-              onClick={() => {
-                setShowNotifications(false);
-                setShowProfile(!showProfile);
-              }}
-              className="h-10 w-10 cursor-pointer rounded-full border-2 border-indigo-600 object-cover"
-            />
-
-            <AnimatePresence>
-              {showProfile && (
-                <ProfileMenu
-                  onClose={() => setShowProfile(false)}
-                />
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
       </div>
-    </motion.nav>
+
+      {/* Right */}
+
+      <div className="flex items-center gap-3">
+
+        <motion.div
+          whileHover={{
+            scale: 1.05,
+          }}
+          className="flex items-center gap-2 rounded-full bg-orange-100 px-4 py-2 shadow-sm"
+        >
+          <Flame
+            size={18}
+            className="text-orange-500"
+          />
+
+          <span className="font-semibold text-orange-600">
+            {student?.streak || 0}
+          </span>
+        </motion.div>
+
+        <motion.button
+          whileTap={{
+            scale: 0.95,
+          }}
+          whileHover={{
+            scale: 1.05,
+          }}
+          className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-lg"
+        >
+          <Bell
+            size={22}
+            className="text-slate-700"
+          />
+
+          <span className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-red-500" />
+        </motion.button>
+
+      </div>
+    </motion.header>
   );
 };
 

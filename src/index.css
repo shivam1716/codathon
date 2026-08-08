@@ -15,8 +15,25 @@ body {
   margin: 0;
   padding: 0;
   font-family: "Inter", system-ui, sans-serif;
+  background:linear-gradient(
+    135deg,
+    #d946ef 0%,
+    #a855f7 50%,
+    #ec4899 100%
+  ) fixed;
+  min-height:100vh;
 }
 
 #root {
   width: 100%;
+  min-height:100vh;
+}
+
+:root.dark body {
+  background:linear-gradient(
+    135deg,
+    #6b2e5f 0%,
+    #3d1e4a 50%,
+    #5d2e6e 100%
+  ) fixed;
 }

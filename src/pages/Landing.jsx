@@ -21,6 +21,7 @@ const Landing = () => {
   const { dark, toggleTheme } = useTheme();
 
   return (
+    <div className="landing-wrapper">
     <div className="landing-page">
       {/* ================= HEADER ================= */}
 
@@ -110,7 +111,7 @@ const Landing = () => {
         {/* ================= PROGRESS ================= */}
 
         <section className="progress-preview">
-          <div className="preview-card">
+          <div className="progress-card">
             <div className="preview-top">
               <div>
                 <span className="small-label">YOUR PROGRESS</span>
@@ -119,18 +120,18 @@ const Landing = () => {
               </div>
 
               <div className="progress-circle">
-                <span>20%</span>
+                <span>39%</span>
               </div>
             </div>
 
             <div className="preview-progress">
-              <div className="preview-progress-fill" />
+              <div className="preview-progress-fill" style={{ width: "39%" }} />
             </div>
 
             <div className="preview-footer">
               <span>🔥 12 Day Streak</span>
 
-              <span>12/60 Days Completed</span>
+              <span>📅 21 Days Completed</span>
             </div>
           </div>
         </section>
@@ -139,7 +140,7 @@ const Landing = () => {
 
         <section className="content-section">
           <div className="section-heading">
-            <span>WHY JOIN?</span>
+            <span>WHY ABTALKS</span>
 
             <h2>Turn consistency into opportunity.</h2>
 
@@ -362,6 +363,7 @@ const Landing = () => {
 
         <span>© 2026 ABTalks</span>
       </footer>
+    </div>
     </div>
   );
 };
